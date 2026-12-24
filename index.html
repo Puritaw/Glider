@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Node Relay Mission Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 23 36 5 25 34 18 24 3 23Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="m18 24 18-19-11 29" fill="none" stroke="currentColor" stroke-width="2"/></svg><div><strong>RELAY LAB</strong><small>MISSION SYSTEMS</small></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <nav aria-label="Main navigation">
+      <button class="nav-item" data-page="dashboard"><span class="nav-icon" data-icon="grid"></span>Dashboard</button>
+      <button class="nav-item active" data-page="simulator"><span class="nav-icon" data-icon="map"></span>Mission Simulator</button>
+      <button class="nav-item" data-page="about"><span class="nav-icon" data-icon="info"></span>About Project</button>
+    </nav>
+    <div class="side-bottom"><div class="side-line"></div><div class="side-status"><span class="dot cyan"></span><div><b>Mission Lab</b><small>Prototype v0.1</small></div></div></div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="crumb">Workspace <span>/</span> <b id="crumb">Mission Simulator</b></div><div class="top-status"><span class="dot cyan"></span><span id="modeLabel">SIMULATION MODE</span></div></header>
+    <div class="content">
+      <section id="simulator" class="page">
+        <div class="page-heading"><div><div class="eyebrow">TRAINING WORKSPACE</div><h1>Mission Simulator</h1><p>Place relay nodes and restore the SOS communication route.</p></div><button class="secondary" id="reset"><span data-icon="reset"></span>Reset mission</button></div>
+        <div class="mission-layout">
+          <section class="panel map-panel">
+            <div class="panel-head"><div><div class="eyebrow">FIELD VIEW</div><h2>Mission Map</h2></div><span class="tag"><span class="dot cyan"></span>SIMULATED</span></div>
+            <div class="map-wrap"><svg id="map" viewBox="0 0 1000 600" role="img" aria-label="Interactive simulated terrain map" tabindex="0"></svg><div class="map-caption"><span>⌖</span> TERRAIN MAP <i></i> LOCAL GRID</div><div class="north">N<span>▲</span></div></div>
+            <div class="map-footer"><div class="legend"><span><i class="key source"></i>Rescue Team</span><span><i class="key relay"></i>Relay Node</span><span><i class="key gcs"></i>GCS</span><span><i class="line-key"></i>Route</span></div></div>
+          </section>
+          <aside class="control-stack">
+            <section class="panel control-panel"><div class="eyebrow">MISSION CONTROL</div><h2>Scenario</h2><label for="scenario" class="field-label">Select training scenario</label><select id="scenario"><option value="mountain">01 · Mountain Shadow</option><option value="distance">02 · Long Distance</option><option value="failure">03 · Relay Failure</option></select><p id="scenarioDesc" class="muted"></p><div class="divider"></div><h3>Relay tools</h3><div class="tool-grid"><button id="add" class="tool active"><span data-icon="plus"></span>Add node</button><button id="move" class="tool"><span data-icon="move"></span>Move</button></div><div id="nodeList" class="node-list"></div></section>
+            <section class="panel send-panel"><div class="eyebrow">TRANSMISSION</div><div class="result-title"><h2>Mission status</h2><span id="statusDot" class="dot orange"></span></div><p id="result" class="muted" aria-live="polite">Ready to test the communication route.</p><button class="primary" id="send"><span data-icon="send"></span>Send SOS</button></section>
+          </aside>
+        </div>
+        <div class="stats"><div class="stat"><span class="stat-icon" data-icon="layers"></span><div><small>Active relays</small><strong id="relayCount">2</strong></div></div><div class="stat"><span class="stat-icon" data-icon="route"></span><div><small>Route hops</small><strong id="hopCount">—</strong></div></div><div class="stat"><span class="stat-icon" data-icon="award"></span><div><small>Mission score</small><strong id="score">—</strong></div></div></div>
+        <section class="panel hardware training-summary"><div class="eyebrow">OPEN HOUSE</div><h2>Mission briefing</h2><p id="briefingText"></p><div class="mission-steps"><span>1 · Place relays</span><span>2 · Send SOS</span><span>3 · Review results</span></div><div id="completion" hidden><h3>Mission complete</h3><p id="completionText"></p><button class="secondary" id="retry">Start again</button></div></section>
+      </section>
+      <section id="dashboard" class="page" hidden>
+        <div class="page-heading"><div><div class="eyebrow">HARDWARE WORKSPACE</div><h1>Ground Control Station</h1><p>Monitor incoming ESP32 events through USB Serial.</p></div></div>
+        <div class="panel hardware"><div class="panel-head"><div><div class="eyebrow">REAL HARDWARE</div><h2>System overview</h2></div><span class="tag" id="connection">DISCONNECTED</span></div><div id="hardwareStats" class="hardware-stats">No hardware data received.</div><div class="connection-controls"><div><b>Hardware connection</b><p>ESP32 GCS · USB Serial · 115200 baud</p></div><button class="primary" id="connect">Connect GCS</button></div></div>
+        <div class="panel hardware"><div class="eyebrow">NODE TELEMETRY</div><h2>Node status</h2><p>Node status and operating mode are shown from reported events. Nodes without an update for 15 seconds are marked stale.</p><div id="nodeStatusList" class="telemetry-list">No nodes reported.</div></div>
+        <div class="panel hardware"><div class="eyebrow">LIVE MISSION DATA</div><h2>Mission Information</h2>
+          <div class="mission-fields">
+            <div class="mission-field wide"><small>SOS message</small><strong id="infoMessage">—</strong></div>
+            <div class="mission-field"><small>Packet ID</small><strong id="infoPacket">—</strong></div>
+            <div class="mission-field"><small>Hop count</small><strong id="infoHops">—</strong></div>
+            <div class="mission-field"><small>Source · ต้นทาง</small><strong id="infoSource">—</strong></div>
+            <div class="mission-field"><small>Destination · ปลายทาง</small><strong id="infoDestination">—</strong></div>
+            <div class="mission-field wide"><small>Transmission path · เส้นทางการส่ง</small><strong id="infoPath">—</strong></div>
+            <div class="mission-field wide"><small>Delivery status</small><strong id="infoStatus">Waiting for hardware data</strong></div>
+          </div>
+        </div>
+        <div class="panel hardware"><div class="eyebrow">REPORTED ROUTE</div><h2>Network topology</h2><svg id="hardwareGraph" viewBox="0 0 800 210" role="img" aria-label="Reported hardware topology"></svg><div id="hardwareRoute" class="hardware-route">No route reported.</div><pre id="packetInfo">No packet received.</pre></div>
+        <div class="panel hardware"><div class="eyebrow">LIVE TELEMETRY</div><h2>Packet log</h2><p class="muted" id="serialHelp">Connect a GCS board to receive one JSON object per line. Simulation data stays separate.</p><div id="eventList" class="telemetry-list">Waiting for hardware events…</div><details><summary>Raw JSON events</summary><pre id="log">Waiting for hardware events…</pre></details></div>
+      </section>
+      <section id="about" class="page" hidden><div class="page-heading"><div><div class="eyebrow">PROJECT INFORMATION</div><h1>About the Project</h1><p>Node Relay Mini Glider for Search and Rescue</p></div></div><div class="panel hardware"><h2>Mission concept</h2><p>เครื่องร่อนขนาดเล็กนำ Relay Node ไปยังพื้นที่ที่สื่อสารโดยตรงไม่ได้ เมื่อกดปุ่มจำลองการลงจอด Node จะเข้าสู่ RELAY MODE เพื่อรับและส่งต่อข้อความ SOS ไปยัง GCS</p><h2>Objectives</h2><p>สาธิตการส่งต่อข้อความหลายทอดในพื้นที่ที่มีสิ่งกีดขวาง และให้ผู้ชมทดลองวาง Relay เพื่อเชื่อมเส้นทางด้วยตนเอง</p><h2>System architecture</h2><div class="architecture"><span>Rescue Team</span><i>→</i><span>Glider / Relay</span><i>→</i><span>GCS ESP32</span><i>→</i><span>USB Serial</span><i>→</i><span>Dashboard</span></div><h2>How the lab works</h2><p>Mission Simulator ใช้ระยะทางและสิ่งกีดขวางจำลองเพื่อสร้างเส้นเชื่อมต่อ แล้วใช้ BFS หาเส้นทางที่มีจำนวน Hop น้อยที่สุด</p><h2>Benefits</h2><p>ช่วยให้เห็นข้อจำกัดของการสื่อสารในพื้นที่ห่างไกล เข้าใจการทำงานของ Relay และฝึกแก้ปัญหาเครือข่ายผ่านกิจกรรมทดลอง</p><h2>Prototype scope</h2><p>แผนที่และตำแหน่งในเกมเป็นข้อมูลจำลอง หน้า Dashboard รับข้อมูลจริงจาก ESP32 GCS ผ่าน USB Serial เมื่อเชื่อมต่อเท่านั้น รุ่นนี้ไม่ครอบคลุม GPS การบินจริง หรือ LoRa Mesh</p></div></section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
